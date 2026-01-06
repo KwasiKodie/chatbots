@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bradgate Contact Tracing</title>
+    <style>
+        /* Chat Button */
+        #chatButton {
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          background-color: #007bff;
+          color: white;
+          border: none;
+          border-radius: 50%;
+          width: 60px;
+          height: 60px;
+          font-size: 24px;
+          cursor: pointer;
+          box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Chat Window */
+        #chatContainer {
+          display: none; /* Initially hidden */
+          position: fixed;
+          bottom: 80px;
+          right: 20px;
+          width: 300px;
+          background-color: white;
+          border: 1px solid #ccc;
+          box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+          border-radius: 15px;
+          overflow: hidden;
+        }
+
+        /* Chat Header */
+        #chatHeader {
+          background: #007bff;
+          color: white;
+          padding: 10px;
+          text-align: center;
+          cursor: pointer;
+        }
+
+        /* Chat Messages */
+        #chatBot {
+          height: 300px;
+          overflow-y: scroll;
+          padding: 10px;
+        }
+
+        /* Chat Input */
+        #chatInputContainer {
+          display: flex;
+          border-top: 1px solid #ccc;
+        }
+
+        #userInput {
+          flex: 1;
+          padding: 10px;
+          border: none;
+        }
+
+        #sendButton {
+          padding: 10px;
+          background: #007bff;
+          color: white;
+          border: none;
+          cursor: pointer;
+        }
+
+        /* user & bot messages */
+        .user { text-align: right; color: blue; }
+        .bot  { text-align: left;  color: green; }
+
+    </style>
+</head>
+<body>
+    <button id="chatButton" onclick="toggleChat()">&#x1F4AC</button>
+
+    <div id="chatContainer">
+        <div id="chatHeader" onclick="toggleChat()">ChatBot (click to close)</div>
+        <div id="chatBot"></div>
+        <div id="chatInputContainer">
+            <input type="text" id="userInput" placeholder="Type a message..."/>
+            <button id="sendButton" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+          const chatContainer = document.getElementById("chatContainer");
+          const isHidden = getComputedStyle(chatContainer).display === "none";
+          chatContainer.style.display = isHidden ? "block" : "none";
+        }
+        function sendMessage() {
+          const userInputEl = document.getElementById("userInput");
+          const chatBot = document.getElementById("chatBot");
+          const userInput = userInputEl.value;
+
+          if (!userInput.trim()) return;
+
+          chatBot.innerHTML += `<p class='user'>You: ${userInput}</p>`;
+          userInputEl.value = "";
+
+          fetch("/get_Response", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: userInput })
+          })
+            .then(r => r.json())
+            .then(data => {
+              chatBot.innerHTML += `<p class='bot'>Assistant: ${data.response}</p>`;
+              chatBot.scrollTop = chatBot.scrollHeight;
+            });
+        }
+
+    </script>
+</body>
+</html>
