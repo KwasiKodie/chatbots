@@ -27,7 +27,7 @@ It accepts user messages in the browser, sends them to the backend, and the back
 
 ### 1) Clone the repo
 ```bash
-git clone <YOUR_REPO_URL>
+git clone https://github.com/KwasiKodie/chatbots.git
 cd openai_integrated_chatbot
 
 ### 2) Install dependencies
