@@ -1,4 +1,3 @@
-````md
 # openai_integrated_chatbot 🤖✨
 
 A lightweight, web-based chatbot built with **HTML + CSS + JavaScript** on the frontend and **Flask** on the backend.  
@@ -30,7 +29,6 @@ It accepts user messages in the browser, sends them to the backend, and the back
 ```bash
 git clone <YOUR_REPO_URL>
 cd openai_integrated_chatbot
-````
 
 ### 2) Install dependencies
 
